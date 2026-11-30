@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta name="app-version" content="2.1.1">
+<meta name="app-version" content="2.2.0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3a2a0e">
@@ -129,6 +129,60 @@ details { font-size: 13px; line-height: 1.7; } summary { color: var(--gold); fon
 .rk td.pos { color: #8fe8b8; font-weight: 800; } .rk td.neg { color: #f2a79f; font-weight: 800; }
 .rk small { color: var(--muted); font-size: 10px; display: block; }
 .tg { grid-template-columns: 1.1fr 1fr 1fr 1fr !important; }
+.set select { width: 100%; padding: 7px 8px; border-radius: 9px; border: 1px solid var(--line); background: rgba(0,0,0,.25); color: var(--ink); font-size: 14px; }
+.set .seg { flex-wrap: wrap; }
+.badge { display: inline-block; font-size: 10px; border-radius: 6px; padding: 1px 6px; background: rgba(230,197,110,.2); color: var(--gold); font-weight: 700; }
+.rk tr.click { cursor: pointer; } .rk tr.click:active td { background: rgba(255,255,255,.08); }
+.ptsInfo { flex: 1 1 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.ptsInfo b { color: var(--gold); font-size: 17px; } .ptsInfo small { font-size: 11px; }
+.ov2 { position: fixed; inset: 0; z-index: 60; background: #07241d; overflow-y: auto; padding: calc(14px + env(safe-area-inset-top)) 14px 34px; }
+.ov2 .in { max-width: 520px; margin: 0 auto; }
+.ov2 h2 { margin: 0; font-size: 17px; }
+.ov2 h3 { margin: 14px 0 4px; font-size: 14px; color: var(--gold); }
+.dg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0; }
+.dg > div { background: rgba(0,0,0,.24); border-radius: 10px; padding: 6px 4px; text-align: center; font-size: 11px; color: var(--muted); line-height: 1.3; }
+.dg b { display: block; font-size: 17px; color: var(--ink); margin-top: 1px; } .dg b.pos { color: #8fe8b8; } .dg b.neg { color: #f2a79f; } .dg b.hl { color: var(--gold); }
+.ov2 .rk td:first-child { text-align: left; padding-left: 4px; }
+#ngov { display: flex; align-items: center; background: rgba(4,20,16,.96); }
+#ngov[hidden] { display: none; }
+#ngMode button { flex: 1 1 auto; }
+.rail { background: linear-gradient(180deg,#85552b,#4b2e14); border-radius: 18px; padding: 7px 7px 8px; margin-bottom: 6px; box-shadow: 0 3px 8px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.28); }
+.ftitle { text-align: center; color: #f2d46b; letter-spacing: .38em; font-size: 11px; font-weight: 700; margin: 0 0 6px; }
+.ftitle:before, .ftitle:after { content: ""; display: inline-block; width: 9px; height: 9px; background: #d0302a; border-radius: 2px; margin: 0 9px; vertical-align: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
+.felt { background: radial-gradient(ellipse at 50% 25%,#23814f 0%,#17603c 55%,#0f4a2d 100%); border-radius: 12px; padding: 9px 8px 8px; box-shadow: inset 0 0 28px rgba(0,0,0,.5), inset 0 0 0 2px rgba(243,239,220,.18); }
+.felt .table { gap: 9px; }
+.felt .side { position: relative; background: rgba(0,0,0,.2); border: 1.5px solid rgba(243,239,220,.5); border-left-width: 5px; border-radius: 10px; }
+.felt .side.p { border-left-color: var(--player); } .felt .side.b { border-left-color: var(--banker); }
+.felt .side h3 { color: #f2d46b; }
+.felt .side.fw { animation: fwin 1.3s ease-out; border-color: #f2d46b; }
+.felt .side.dim { opacity: .6; }
+@keyframes fwin { 0% { box-shadow: 0 0 0 0 rgba(246,231,168,.95); background: rgba(246,231,168,.45); } 100% { box-shadow: 0 0 0 14px rgba(246,231,168,0); background: rgba(0,0,0,.2); } }
+.cb { position: absolute; top: -11px; right: -5px; min-width: 32px; height: 32px; border-radius: 16px; background: var(--cbg,#c0392b); color: #fff; font-size: 12px; font-weight: 800; display: none; align-items: center; justify-content: center; padding: 0 6px; border: 2.5px dashed rgba(255,255,255,.85); box-shadow: 0 0 0 1.5px var(--cbg,#c0392b), 0 2px 4px rgba(0,0,0,.55); z-index: 2; }
+.cb.c1, .cb.c10 { --cbg: #e7e5dc; color: #2b2b2b; border-color: rgba(0,0,0,.35); } .cb.c5 { --cbg: #e58fb0; color: #4a1230; } .cb.c50 { --cbg: #c0392b; } .cb.c100 { --cbg: #1e8449; } .cb.c500 { --cbg: #2b2b2b; } .cb.c1000 { --cbg: #6c3fa0; }
+.cb.pop { animation: popc .3s ease-out; } @keyframes popc { 0% { transform: scale(.4); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
+.chipset { display: none; align-items: center; gap: 6px; }
+.pc { display: none; }
+body.pts .chipset { display: inline-flex; } body.pts .pc { display: inline-block; } body.pts .pm { display: none; }
+.stake { flex-wrap: wrap; }
+.stake button.chipc { width: 32px; height: 32px; min-width: 32px; padding: 0; border: none; border-radius: 50%; position: relative; background: repeating-conic-gradient(#fff 0deg 14deg, var(--cc) 14deg 30deg); color: var(--ct,#fff); font-size: 10px; font-weight: 800; box-shadow: 0 2px 3px rgba(0,0,0,.5); }
+.stake { gap: 4px; margin: 0 0 4px; } .stake .amt { min-width: 50px; font-size: 17px; } .stake.off { display: none; } .chipset { gap: 4px; }
+.stake button.pc { min-width: 36px; padding: 5px 0; font-size: 12px; }
+.ptsInfo { margin-bottom: 0; } .ptsInfo b { font-size: 16px; }
+.chipc:before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--cc); border: 1.5px solid rgba(255,255,255,.85); }
+.chipc span { position: relative; }
+.chipc:active { transform: translateY(-2px) scale(1.1); }
+.chipc.c5, .mc i.c5 { --cc: #e58fb0; --ct: #4a1230; } .chipc.c10, .mc i.c10 { --cc: #e7e5dc; --ct: #222; } .chipc.c50, .mc i.c50 { --cc: #c0392b; } .chipc.c100, .mc i.c100 { --cc: #1e8449; } .chipc.c500, .mc i.c500 { --cc: #2b2b2b; } .chipc.c1000, .mc i.c1000 { --cc: #6c3fa0; } .mc i.c1 { --cc: #e7e5dc; }
+.mc { display: inline-flex; align-items: center; gap: 2px; font-size: 11px; color: var(--ink); margin-left: 5px; white-space: nowrap; }
+.mc i { position: relative; display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: repeating-conic-gradient(#fff 0deg 14deg, var(--cc) 14deg 30deg); box-shadow: 0 1px 2px rgba(0,0,0,.55); }
+.mc i:before { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--cc); }
+.chips5 { display: inline-flex; flex-wrap: wrap; align-items: center; }
+.bk.up { animation: bup 1.2s ease-out; border-radius: 6px; padding: 0 5px; } .bk.dn { animation: bdn 1.2s ease-out; border-radius: 6px; padding: 0 5px; }
+@keyframes bup { 0% { background: #7fd69a; color: #0b3a1c; } 100% { background: transparent; } } @keyframes bdn { 0% { background: #f09595; color: #501313; } 100% { background: transparent; } }
+.res { animation: rpop .45s ease-out; } @keyframes rpop { 0% { transform: scale(.85); opacity: .3; } 60% { transform: scale(1.05); } 100% { transform: scale(1); opacity: 1; } }
+#bnr { position: fixed; left: 50%; top: 40%; transform: translate(-50%,-50%) scale(.6); z-index: 45; pointer-events: none; opacity: 0; font-size: 34px; font-weight: 900; letter-spacing: .05em; padding: 10px 24px; border-radius: 16px; background: rgba(7,36,29,.86); border: 2px solid currentColor; white-space: nowrap; text-shadow: 0 3px 14px rgba(0,0,0,.7); }
+#bnr.w { color: #f6e7a8; } #bnr.l { color: #f2a79f; } #bnr.t { color: #e6c56e; }
+#bnr.show { animation: bnr 1.6s ease-out forwards; }
+@keyframes bnr { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.5); } 14% { opacity: 1; transform: translate(-50%,-50%) scale(1.12); } 28% { transform: translate(-50%,-50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%,-50%) scale(1); } }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -148,16 +202,14 @@ details { font-size: 13px; line-height: 1.7; } summary { color: var(--gold); fon
     <p class="note" id="chipNote"></p>
   </section>
 
-  <section class="panel" aria-label="操作">
-    <div id="result" hidden></div>
-    <div class="gsum" id="gsum" hidden></div>
-    <p class="msg" id="msg"></p>
-    <div class="stake" id="stakeRow"><span>ベット</span><button type="button" id="stM10">−10</button><button type="button" id="stM1">−1</button><span class="amt"><span id="stAmt">1</span><small> pt</small></span><button type="button" id="stP1">+1</button><button type="button" id="stP10">+10</button></div>
-    <div id="sideWrap">
-      <div class="stake" id="sideStake"><span>サイド</span><button type="button" id="sdM10">−10</button><button type="button" id="sdM1">−1</button><span class="amt"><span id="sdAmt">1</span><small> pt</small></span><button type="button" id="sdP1">+1</button><button type="button" id="sdP10">+10</button></div>
-      <div class="sb" id="sideBets"><button type="button" data-k="ST">小虎<small>22倍</small></button><button type="button" data-k="BT">大虎<small>50倍</small></button><button type="button" data-k="SD">小龍<small>15倍</small></button><button type="button" data-k="BD">大龍<small>30倍</small></button></div>
+  <section class="rail" aria-label="テーブル"><div class="ftitle">BACCARAT　バカラ</div><div class="felt">
+    <div class="table">
+      <div class="side p"><h3><span>プレイヤー<span class="me" id="meP" hidden>あなた</span></span><span class="tot" id="totP">-</span></h3><div class="cards" id="cardsP"></div><span class="cb" id="cbP"></span></div>
+      <div class="side b"><h3><span>バンカー<span class="me" id="meB" hidden>あなた</span></span><span class="tot" id="totB">-</span></h3><div class="cards" id="cardsB"></div><span class="cb" id="cbB"></span></div>
     </div>
-    <p class="note" id="sideNote" hidden style="margin:0;flex:1 1 100%"></p>
+  </div></section>
+
+  <section class="panel" aria-label="賭け先">
     <div class="row" id="betRow">
       <button type="button" class="big b" id="betB">バンカーに賭ける</button>
       <button type="button" class="big p" id="betP">プレイヤーに賭ける</button>
@@ -166,14 +218,22 @@ details { font-size: 13px; line-height: 1.7; } summary { color: var(--gold); fon
       <button type="button" class="big go" id="actBtn">次へ</button>
       <button type="button" class="ghost" id="quick" hidden>すぐ開く</button>
     </div>
-  </section>
+    </section>
 
-  <section class="panel" aria-label="テーブル">
-    <div class="table">
-      <div class="side p"><h3><span>プレイヤー<span class="me" id="meP" hidden>あなた</span></span><span class="tot" id="totP">-</span></h3><div class="cards" id="cardsP"></div></div>
-      <div class="side b"><h3><span>バンカー<span class="me" id="meB" hidden>あなた</span></span><span class="tot" id="totB">-</span></h3><div class="cards" id="cardsB"></div></div>
+  <section class="panel" aria-label="操作">
+    <div id="result" hidden></div>
+    <div class="gsum" id="gsum" hidden></div>
+    <div class="ptsInfo" id="ptsInfo" hidden></div>
+    <p class="msg" id="msg"></p>
+    <div class="stake" id="stakeRow"><span>ベット</span><button type="button" class="pm" id="stM10">−10</button><button type="button" class="pm" id="stM1">−1</button><span class="amt"><span id="stAmt">1</span><small> pt</small></span><button type="button" class="pm" id="stP1">+1</button><button type="button" class="pm" id="stP10">+10</button><span class="chipset" id="stChips"></span></div>
+    <div id="sideWrap">
+      <div class="stake" id="sideStake"><span>サイド</span><button type="button" class="pm" id="sdM10">−10</button><button type="button" class="pm" id="sdM1">−1</button><span class="amt"><span id="sdAmt">1</span><small> pt</small></span><button type="button" class="pm" id="sdP1">+1</button><button type="button" class="pm" id="sdP10">+10</button><span class="chipset" id="sdChips"></span></div>
+      <div class="sb" id="sideBets"><button type="button" data-k="ST">小虎<small>22倍</small></button><button type="button" data-k="BT">大虎<small>50倍</small></button><button type="button" data-k="SD">小龍<small>15倍</small></button><button type="button" data-k="BD">大龍<small>30倍</small></button></div>
     </div>
-  </section>
+    <p class="note" id="sideNote" hidden style="margin:0;flex:1 1 100%"></p>
+</section>
+
+  
 
 
   <section class="panel" aria-label="成績">
@@ -184,6 +244,7 @@ details { font-size: 13px; line-height: 1.7; } summary { color: var(--gold); fon
   <section class="panel" aria-label="ゲーム履歴">
     <h2>ゲーム履歴(ランキング)</h2>
     <div class="row" style="margin-bottom:6px"><span class="note" style="margin:0">順位の基準</span><div class="seg" id="sRank"><button type="button" data-v="pts">収支</button><button type="button" data-v="wr">勝率</button><button type="button" data-v="ms">連勝</button></div></div>
+    <div class="row" style="margin-bottom:6px"><span class="note" style="margin:0">表示</span><div class="seg" id="sRf"><button type="button" data-v="all">すべて</button><button type="button" data-v="pts">持ち点</button><button type="button" data-v="shoe">シュー</button><button type="button" data-v="free">フリー</button></div></div>
     <div id="rankBox"></div>
     <div class="row" style="margin-top:6px"><button type="button" class="ghost" id="rkClear">履歴を消す</button><span class="note" style="margin:0" id="rkNote"></span></div>
   </section>
@@ -191,8 +252,13 @@ details { font-size: 13px; line-height: 1.7; } summary { color: var(--gold); fon
   <section class="panel" aria-label="設定">
     <h2>設定</h2>
     <div class="set">
-      <label>ゲームの区切り</label>
-      <div class="seg" id="sMode"><button type="button" data-v="shoe">8デッキで1ゲーム</button><button type="button" data-v="free">フリー(ずっと続ける)</button></div>
+      <label>次のゲームの種類</label>
+      <div class="seg" id="sMode"><button type="button" data-v="pts">持ち点</button><button type="button" data-v="shoe">8デッキで1ゲーム</button><button type="button" data-v="free">フリー(ずっと続ける)</button></div>
+      <label>持ち点(開始)</label><select id="sStart" aria-label="持ち点(開始)"></select>
+      <label>最低ベット</label><select id="sMin" aria-label="最低ベット"></select>
+      <label>最高ベット</label><select id="sMax" aria-label="最高ベット"></select>
+      <label>サイドの最低額</label><select id="sRatio" aria-label="サイドの最低額"></select>
+      <p class="note" id="ptsNote" style="grid-column: 1 / -1; margin: 0"></p>
       <label>ガイド</label>
       <div class="seg" id="sGuide"><button type="button" data-v="1">あり</button><button type="button" data-v="0">なし</button></div>
       <label>めくり方</label>
@@ -212,6 +278,7 @@ details { font-size: 13px; line-height: 1.7; } summary { color: var(--gold); fon
     <details>
       <summary>バカラのルール・あそび方(はじめての方へ)</summary>
       <p><b>罫線の見方:</b> 青=バンカー、赤=プレイヤー、緑のT=タイ(ひとつ下に並びます)。丸の中の数字はその手の勝った側の合計(8・9はナチュラル)、塗りつぶしは賭けが的中した手です。</p>
+      <p><b>持ち点モード:</b> 持ち点(はじめは1,000ポイント=₩1,000,000)から始めます。賭けは最低ベット(はじめは50ポイント)以上で、虎・龍のサイドベットは最低額が基本の1/2です(設定で変えられます)。持ち点が最低ベットに届かなくなるとゲーム終了です。最終データが表示され、「ゲーム履歴」に残ります。履歴の行をタップすると、勝敗・連勝・ドラゴン(同じ側が7連以上)・虎龍などのくわしいデータが見られます。新しいゲームを始めるときは、確認の画面で種類を選べます。10ポイント=₩10,000です。</p>
       <p><b>ベットと損益:</b> 賭けるポイントは+/−で変えられます(はじめは1ポイント)。プレイヤー勝ちもバンカー勝ちも賭け×1(等倍)、タイは戻ります。</p>
       <p><b>ゲームと履歴:</b> 「8デッキで1ゲーム」では、8デッキ(416枚)のシューを使い、カットカード(残り約14枚)が出た手で1ゲームが終わります。結果は「ゲーム履歴」に残り、収支・勝率・連勝で順位がつきます。「フリー」では、シューが切れても自動で切り直して、ずっと続けられます。どちらでも「このゲームを終える」で区切れます。</p>
       <p><b>虎・龍のサイドベット:</b> 小虎=バンカーが2枚の6で勝ち(22倍)、大虎=バンカーが3枚の6で勝ち(50倍)、小龍=プレイヤーが2枚の7で勝ち(15倍)、大龍=プレイヤーが3枚の7で勝ち(30倍)。外れると賭けたポイントを失い、当たると賭け×倍率が増えます(元の賭けは戻ります)。メインの賭けとは別に、いくつでも選べます。</p>
@@ -473,6 +540,24 @@ function streakInfo(hands) {
     <button type="button" class="ghost" id="ruleClose">とじる</button>
   </div>
 </div>
+<div class="ov2" id="ngov" hidden>
+  <div class="in">
+    <h2 style="font-size:19px">新しいゲームを始めますか?</h2>
+    <p class="note" style="margin:6px 0 12px">前のゲームは「ゲーム履歴」に記録されています。ゲームの種類を選んでください。</p>
+    <div class="seg" id="ngMode" style="display:flex"><button type="button" data-v="pts">持ち点</button><button type="button" data-v="shoe">8デッキで1ゲーム</button><button type="button" data-v="free">フリー</button></div>
+    <p class="note" id="ngDesc" style="margin:10px 0 0"></p>
+    <div class="row" style="margin-top:14px"><button type="button" class="big go" id="ngGo">この内容で始める</button><button type="button" class="ghost" id="ngNo">まだ始めない</button></div>
+  </div>
+</div>
+<div class="ov2" id="gdet" hidden>
+  <div class="in">
+    <div class="row" style="justify-content:space-between;margin-bottom:6px"><h2 id="gdTitle">ゲームの詳細</h2><button type="button" class="ghost" id="gdClose">とじる</button></div>
+    <div id="gdBody"></div>
+    <div style="height:10px"></div>
+    <button type="button" class="ghost" id="gdClose2" style="width:100%">とじる</button>
+  </div>
+</div>
+<div id="bnr"></div>
 <div class="zoomov" id="zoomov" hidden>
   <p>カバーを指で動かして、マークの数を見ましょう。めくり終えると閉じます。</p>
   <div id="zoombox"></div>
@@ -483,12 +568,23 @@ function streakInfo(hands) {
   const $ = (id) => document.getElementById(id);
   const SK = 'baccarat-practice-game-v1';
   const FEAT_SIZE = true, FEAT_ZOOM = false; /*FEATS*/
-  let S = { size: 'l', snap: 'b', bet: 1, tg: {}, guide: 1, sq: 's', dir: 'd', hist: [], open: 0, order: 'first', w: 0, l: 0, t: 0, pts: 0, streak: 0, mode: 'shoe', sbet: 1, side: {}, games: [], cur: null, shoe: '', pos: 0, rank: 'pts', rr: 0 };
+  let S = { size: 'l', snap: 'b', bet: 1, tg: {}, guide: 1, sq: 's', dir: 'd', hist: [], open: 0, order: 'first', w: 0, l: 0, t: 0, pts: 0, streak: 0, mode: 'pts', next: '', start: 1000, minBet: 50, maxBet: 1000, sdiv: 5, rf: 'all', sbet: 1, side: {}, games: [], cur: null, shoe: '', pos: 0, rank: 'pts', rr: 0 };
   try { Object.assign(S, JSON.parse(localStorage.getItem(SK) || '{}')); } catch (e) { /* ignore */ }
   if (S.sq === 'v' || S.sq === 'h') S.sq = 's';
   if (!(S.v >= 2)) { S.v = 2; S.open = 0; }
   if (!(S.bet >= 1)) S.bet = 1;
   S.bet = Math.min(1000, Math.floor(S.bet));
+  const MODES = ['pts', 'shoe', 'free'];
+  if (!MODES.includes(S.mode)) S.mode = 'shoe';
+  if (!MODES.includes(S.next)) S.next = S.mode;
+  const optNum = (v, list, d) => (list.includes(Number(v)) ? Number(v) : d);
+  S.start = optNum(S.start, [500, 1000, 2000, 5000], 1000); S.minBet = optNum(S.minBet, [10, 30, 50, 100, 500], 50);
+  S.maxBet = optNum(S.maxBet, [500, 1000, 5000, 10000], 1000); S.sdiv = optNum(S.sdiv, [1, 2, 5, 6], 5);
+  if (!['all', 'pts', 'shoe', 'free'].includes(S.rf)) S.rf = 'all';
+  const nf = (x) => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const won = (p) => '₩' + nf(p * 1000);
+  const bankOf = (C) => (C.start || 0) + C.pts;
+  const sideMin = (m) => Math.max(1, Math.round(m / S.sdiv));
   ['ST', 'BT', 'SD', 'BD'].forEach((k) => { if (!Array.isArray(S.tg[k])) S.tg[k] = [0, 0]; });
   if (!Array.isArray(S.hist)) S.hist = [];
   if (!Array.isArray(S.nat)) S.nat = [];
@@ -501,7 +597,13 @@ function streakInfo(hands) {
   while (S.nat.length < S.hist.length) S.nat.unshift(0);
   S.nat = S.nat.slice(-S.hist.length || undefined); if (!S.hist.length) S.nat = [];
   const TD = ['ST', 'BT', 'SD', 'BD'], TDN = { ST: '小虎', BT: '大虎', SD: '小龍', BD: '大龍' }, ODDS = { ST: 22, BT: 50, SD: 15, BD: 30 };
-  const freshCur = () => ({ w: 0, l: 0, t: 0, pts: 0, sp: 0, streak: 0, ms: 0, hands: 0, sb: 0, sh: 0, tg: { ST: [0, 0, 0], BT: [0, 0, 0], SD: [0, 0, 0], BD: [0, 0, 0] }, t0: Date.now() });
+  // a new game record. In points mode it carries the starting points and the table limits fixed at the start of the game
+  const freshCur = (m) => {
+    m = m || S.mode;
+    const o = { w: 0, l: 0, t: 0, pts: 0, sp: 0, streak: 0, ms: 0, hands: 0, sb: 0, sh: 0, tg: { ST: [0, 0, 0], BT: [0, 0, 0], SD: [0, 0, 0], BD: [0, 0, 0] }, t0: Date.now(), log: [], shoes: 0 };
+    if (m === 'pts') { o.start = S.start; o.min = S.minBet; o.max = S.maxBet; o.smin = sideMin(S.minBet); }
+    return o;
+  };
   // players of the earlier version (no per-game record yet): keep their totals and road, and start them in free mode
   let legacy = false;
   try { const r0 = JSON.parse(localStorage.getItem(SK) || 'null'); legacy = !!(r0 && typeof r0 === 'object' && !r0.cur && ((r0.w | 0) + (r0.l | 0) + (r0.t | 0) > 0 || (Array.isArray(r0.hist) && r0.hist.length))); } catch (e) { /* ignore */ }
@@ -515,7 +617,11 @@ function streakInfo(hands) {
   ['w', 'l', 't', 'pts', 'sp', 'streak', 'ms', 'hands', 'sb', 'sh'].forEach((k) => { if (typeof S.cur[k] !== 'number' || !isFinite(S.cur[k])) S.cur[k] = 0; });
   if (!S.side || typeof S.side !== 'object') S.side = {};
   if (!(S.sbet >= 1)) S.sbet = 1; S.sbet = Math.min(1000, Math.floor(S.sbet));
-  if (S.mode !== 'shoe' && S.mode !== 'free') S.mode = 'shoe';
+  if (!Array.isArray(S.cur.log)) S.cur.log = [];
+  if (S.mode === 'pts') {
+    if (!(S.cur.start > 0)) S.cur.start = S.start; if (!(S.cur.min > 0)) S.cur.min = S.minBet;
+    if (!(S.cur.max > 0)) S.cur.max = S.maxBet; if (!(S.cur.smin > 0)) S.cur.smin = sideMin(S.cur.min);
+  }
   if (!Array.isArray(S.games)) S.games = [];
   if (!['pts', 'wr', 'ms'].includes(S.rank)) S.rank = 'pts';
   const save = () => { try { localStorage.setItem(SK, JSON.stringify(S)); } catch (e) { /* ignore */ } };
@@ -629,7 +735,7 @@ function streakInfo(hands) {
         box.style.setProperty('--cw', w + 'px'); box.style.minHeight = Math.round(w * 1.4375) + 'px';
       }
     });
-    totals();
+    totals(); chipsDraw();
   }
   function totals() {
     ['P', 'B'].forEach((sd) => {
@@ -702,9 +808,11 @@ function streakInfo(hands) {
   }
   function startRound(me) {
     if (S.rr) resetRoad();
-    if (S.mode === 'shoe' && pos > shoe.length - CUT) { if (S.cur.hands) endGame(true); newShoe(); resetRoad(); }
+    if (S.mode === 'shoe' && pos > shoe.length - CUT) { if (S.cur.hands) endGame('cut'); newShoe(); resetRoad(); }
+    else if (S.mode === 'pts' && pos > shoe.length - CUT) { newShoe(); resetRoad(); S.cur.shoes = (S.cur.shoes | 0) + 1; }
     else if (S.mode === 'free' ? pos > shoe.length - 24 : pos > shoe.length - 8) newShoe();
     R = { me, stake: S.bet, sstake: S.sbet, side: TD.filter((k) => S.side[k]), cards: {}, seq: [], over: false, oppOpened: false, oppFlipped: false, oppTap: true };
+    sideClear(); popChip = true;
     ['p1', 'b1', 'p2', 'b2'].forEach(deal);
     $('result').hidden = true; showBet(false);
     $('sideNote').hidden = !R.side.length; $('sideNote').textContent = 'サイド: ' + R.side.map((k) => TDN[k] + ' ' + R.sstake + 'pt').join(' / ');
@@ -746,6 +854,33 @@ function streakInfo(hands) {
     else advance();
   }
   function pointOf(sd) { const cs = SLOTS[sd].map((s) => R.cards[s]).filter((c) => c && c.rev); return cs.reduce((a, c) => a + c.v, 0) % 10; }
+// settles one hand into the game record C (the demo data uses the same function)
+  function settle(C, h) {
+    const res = h.res, meIdx = h.me === 'B' ? 0 : 1, stake = h.stake || 1, ss = h.sstake || 1;
+    const fmt = h.int ? (x) => nf(x) : (x) => (Math.round(x * 100) / 100).toFixed(2);
+    let cls, txt, d, out;
+    C.hands++;
+    if (res === 2) { C.t++; C.streak = 0; cls = 't'; txt = 'タイ(引き分け)　賭けは戻ります'; d = 0; out = 2; }
+    else if (res === meIdx) { d = stake; C.w++; C.streak++; if (C.streak > C.ms) C.ms = C.streak; C.pts += d; cls = 'w'; txt = '勝ち!　+' + fmt(d) + ' pt'; out = 1; }
+    else { C.l++; C.streak = 0; C.pts -= stake; d = -stake; cls = 'l'; txt = '負け　−' + fmt(stake) + ' pt'; out = 0; }
+    // 小虎・大虎(バンカー6勝ち)、小龍・大龍(プレイヤー7勝ち)。小=2枚、大=3枚
+    let tdKey = null;
+    if (res === 0 && h.b === 6) tdKey = h.b3 ? 'BT' : 'ST';
+    if (res === 1 && h.p === 7) tdKey = h.p3 ? 'BD' : 'SD';
+    if (tdKey) { C.tg[tdKey][0]++; if (res === meIdx) C.tg[tdKey][1]++; txt += '　' + TDN[tdKey] + '!'; }
+    // side bets: win = stake x odds (the stake stays), lose = the stake
+    let sd = 0; const sdParts = [];
+    (h.side || []).forEach((k) => {
+      C.sb++;
+      if (k === tdKey) { const g = ss * ODDS[k]; sd += g; C.sh++; C.tg[k][2]++; sdParts.push(TDN[k] + ' +' + g); }
+      else { sd -= ss; sdParts.push(TDN[k] + ' −' + ss); }
+    });
+    if (sdParts.length) { C.sp += sd; C.pts += sd; txt += '　サイド ' + sdParts.join(' ') + '(計 ' + (sd >= 0 ? '+' : '−') + Math.abs(sd) + ')'; }
+    // one line per hand: [result, my side, my outcome, natural, tiger/dragon, bet, change, points after, winning total]
+    if (!Array.isArray(C.log)) C.log = [];
+    if (C.log.length < 800) C.log.push([res, meIdx, out, h.nat ? 1 : 0, tdKey ? TD.indexOf(tdKey) + 1 : 0, stake, Math.round((d + sd) * 100) / 100, Math.round(bankOf(C) * 100) / 100, res === 2 ? -1 : res === 1 ? h.p : h.b]);
+    return { cls, txt, tdKey };
+  }
   function finish() {
     R.over = true;
     Object.keys(R.cards).forEach((s) => { reveal(s, false); });
@@ -755,43 +890,28 @@ function streakInfo(hands) {
     const nat = !R.cards.p3 && !R.cards.b3 && res !== 2 ? (res === 1 ? ptOf(st) : btOf(st)) : 0;
     S.tot.push(res === 2 ? -1 : res === 1 ? ptOf(st) : btOf(st));
     S.hist.push(res); S.nat.push(nat >= 8 ? nat : 0); S.win.push(res !== 2 && res === (R.me === 'B' ? 0 : 1) ? 1 : 0); if (S.hist.length > 150) { S.hist.shift(); S.nat.shift(); S.win.shift(); S.tot.shift(); }
-    const meIdx = R.me === 'B' ? 0 : 1, C = S.cur;
-    const stake = R.stake || 1, fmt = (x) => (Math.round(x * 100) / 100).toFixed(2);
-    let cls, txt, d;
-    C.hands++;
-    if (res === 2) { C.t++; C.streak = 0; cls = 't'; txt = 'タイ(引き分け)　賭けは戻ります'; d = 0; }
-    else if (res === meIdx) { d = stake; C.w++; C.streak++; if (C.streak > C.ms) C.ms = C.streak; C.pts += d; cls = 'w'; txt = '勝ち!　+' + fmt(d) + ' pt'; }
-    else { C.l++; C.streak = 0; C.pts -= stake; cls = 'l'; txt = '負け　−' + fmt(stake) + ' pt'; }
-    // 小虎・大虎(バンカー6勝ち)、小龍・大龍(プレイヤー7勝ち)。小=2枚、大=3枚
-    let tdKey = null;
-    if (res === 0 && btOf(st) === 6) tdKey = R.cards.b3 ? 'BT' : 'ST';
-    if (res === 1 && ptOf(st) === 7) tdKey = R.cards.p3 ? 'BD' : 'SD';
-    if (tdKey) { C.tg[tdKey][0]++; if (res === meIdx) C.tg[tdKey][1]++; txt += '　' + TDN[tdKey] + '!'; }
-    // side bets: win = stake x odds (the stake stays), lose = the stake
-    let sd = 0; const sdParts = [], ss = R.sstake || 1;
-    (R.side || []).forEach((k) => {
-      C.sb++;
-      if (k === tdKey) { const g = ss * ODDS[k]; sd += g; C.sh++; C.tg[k][2]++; sdParts.push(TDN[k] + ' +' + g); }
-      else { sd -= ss; sdParts.push(TDN[k] + ' −' + ss); }
-    });
-    if (sdParts.length) { C.sp += sd; C.pts += sd; txt += '　サイド ' + sdParts.join(' ') + '(計 ' + (sd >= 0 ? '+' : '−') + Math.abs(sd) + ')'; }
+    const C = S.cur, p = ptOf(st), b = btOf(st);
+    const o = settle(C, { res, me: R.me, stake: R.stake, sstake: R.sstake, side: R.side, p, b, p3: !!R.cards.p3, b3: !!R.cards.b3, nat: (st.p1 + st.p2) % 10 >= 8 || (st.b1 + st.b2) % 10 >= 8, int: S.mode === 'pts' });
     const shoeOver = S.mode === 'shoe' && pos > shoe.length - CUT;
+    const bust = S.mode === 'pts' && bankOf(C) < C.min;
     S.pos = pos;
     save();
-    const p = ptOf(st), b = btOf(st);
-    const el = $('result'); el.hidden = false; el.className = 'res ' + cls; el.textContent = txt;
-    setMsg('プレイヤー <b>' + p + '</b> ・ バンカー <b>' + b + '</b>。' + (res === 0 ? 'バンカーの勝ちです。' : res === 1 ? 'プレイヤーの勝ちです。' : '同点です。'));
-    if (shoeOver) {
-      act('シューの結果を見る', () => { const rec = endGame(true); R = null; draw(); $('result').hidden = true; showSummary(rec); }, false);
-    } else {
+    const el = $('result'); el.hidden = false; el.className = 'res ' + o.cls; el.textContent = o.txt;
+    sideResult(res);
+    { const last = C.log[C.log.length - 1], dl = last ? last[6] : 0; banner(o.cls, (o.cls === 'w' ? '勝ち ' : o.cls === 'l' ? '負け ' : 'タイ') + (o.cls === 't' && !dl ? '' : (dl >= 0 ? '+' : '−') + nf(Math.abs(dl)))); }
+    setMsg('プレイヤー <b>' + p + '</b> ・ バンカー <b>' + b + '</b>。' + (res === 0 ? 'バンカーの勝ちです。' : res === 1 ? 'プレイヤーの勝ちです。' : '同点です。') + (bust ? '<br><b>持ち点が最低ベット(' + nf(C.min) + ' pt)に届かなくなりました。ゲーム終了です。</b>' : ''));
+    const toSummary = (why) => () => { const rec = endGame(why); R = null; draw(); $('result').hidden = true; showSummary(rec); };
+    if (bust) act('最終結果を見る', toSummary('bust'), false);
+    else if (shoeOver) act('シューの結果を見る', toSummary('cut'), false);
+    else {
       act('次の手へ', () => { R = null; draw(); $('result').hidden = true; showBet(true); act(null, null, false); setMsg('賭ける側を選んでください。'); guide(); tallyRender(); }, false);
     }
     tallyRender(); guide();
   }
-  function roadRender() {
+  function roadHtml(items, minCols) {
     const streaks = [];
-    (S.hist || []).forEach((r, hi) => {
-      const cur = streaks[streaks.length - 1], cell = { s: r, n: (S.tot || [])[hi], w: (S.win || [])[hi] || 0 };
+    items.forEach((it) => {
+      const r = it.s, cur = streaks[streaks.length - 1], cell = { s: r, n: it.n, w: it.w ? 1 : 0 };
       if (r === 2) { if (cur) cur.cells.push(cell); else streaks.push({ side: null, cells: [cell] }); return; }
       if (cur && (cur.side === r || cur.side === null)) { cur.side = r; cur.cells.push(cell); }
       else streaks.push({ side: r, cells: [cell] });
@@ -804,80 +924,253 @@ function streakInfo(hands) {
         occ[c + ',' + r] = cell; cell.c = c; cell.r = r; if (c > maxc) maxc = c;
       });
     });
-    const cols = Math.max(16, maxc + 2); let h = '';
+    const cols = Math.max(minCols, maxc + 2); let h = '';
     for (let c = 0; c < cols; c++) for (let r = 0; r < 6; r++) {
       const cell = occ[c + ',' + r];
       h += '<div class="rc">' + (cell ? (cell.s === 2 ? '<i class="t">T</i>' : '<i class="' + (cell.s === 0 ? 'b' : 'p') + (cell.w ? ' w' : '') + '">' + (cell.n >= 0 ? cell.n : '') + '</i>') : '') + '</div>';
     }
-    $('road').innerHTML = h;
-    const bx = $('roadbox'); bx.scrollLeft = Math.max(0, (maxc + 1) * 21 + 6 - bx.clientWidth);
+    return { h, maxc };
   }
-  function showBet(on) { $('betRow').hidden = !on; $('stakeRow').hidden = !on; $('sideWrap').hidden = !on; if (on) $('sideNote').hidden = true; }
+  function roadRender() {
+    const r = roadHtml((S.hist || []).map((s, hi) => ({ s, n: (S.tot || [])[hi], w: (S.win || [])[hi] || 0 })), 16);
+    $('road').innerHTML = r.h;
+    const bx = $('roadbox'); bx.scrollLeft = Math.max(0, (r.maxc + 1) * 21 + 6 - bx.clientWidth);
+  }
+  // ---- visuals: chips, winner glow, result banner ----
+  let prevBank = null, bfl = '', popChip = false, bnrTimer = null;
+  const CHIPS = [500, 100, 50, 10, 5];
+  const chipCls = (v) => (v >= 1000 ? 'c1000' : v >= 500 ? 'c500' : v >= 100 ? 'c100' : v >= 50 ? 'c50' : v >= 10 ? 'c10' : v >= 5 ? 'c5' : 'c1');
+  const nfk = (v) => (v >= 10000 ? (v % 1000 ? (v / 1000).toFixed(1) : v / 1000) + 'k' : nf(v));
+  const chipBtn = (v, t) => '<button type="button" class="chipc ' + chipCls(v) + '" data-v="' + v + '" data-t="' + t + '" aria-label="' + v + 'ポイント"><span>' + v + '</span></button>';
+  function chipSetsRender() {
+    $('stChips').innerHTML = [10, 50, 100, 500].map((v) => chipBtn(v, 'm')).join('') + '<button type="button" class="ghost pc" data-clr="m">最低</button>';
+    $('sdChips').innerHTML = [10, 50, 100].map((v) => chipBtn(v, 's')).join('') + '<button type="button" class="ghost pc" data-clr="s">最低</button>';
+  }
+  function chipMinis(v) {
+    let r = Math.max(0, Math.floor(v)), h = '';
+    CHIPS.forEach((d) => { const n = Math.floor(r / d); r -= n * d; if (n) h += '<span class="mc"><i class="' + chipCls(d) + '"></i>×' + n + '</span>'; });
+    return h || '<span class="mc">チップなし</span>';
+  }
+  function chipsDraw() {
+    ['P', 'B'].forEach((sd) => {
+      const el = $('cb' + sd); if (!el) return;
+      const on = !!(R && R.me === sd);
+      el.style.display = on ? 'flex' : 'none';
+      if (on) { el.className = 'cb ' + chipCls(R.stake) + (popChip ? ' pop' : ''); el.textContent = nfk(R.stake); }
+    });
+    popChip = false;
+  }
+  function sideClear() { document.querySelectorAll('.felt .side').forEach((e) => e.classList.remove('fw', 'dim')); }
+  function sideResult(res) {
+    sideClear(); if (res === 2) return;
+    const w = document.querySelector('.felt .side.' + (res === 1 ? 'p' : 'b')), l = document.querySelector('.felt .side.' + (res === 1 ? 'b' : 'p'));
+    void w.offsetWidth; w.classList.add('fw'); l.classList.add('dim');
+  }
+  function banner(cls, t) {
+    const b = $('bnr'); clearTimeout(bnrTimer); b.className = ''; void b.offsetWidth; b.textContent = t; b.className = 'show ' + cls;
+    bnrTimer = setTimeout(() => { b.className = ''; }, 1700);
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target && e.target.closest ? e.target.closest('.chipc[data-v], .pc[data-clr]') : null;
+    if (!t) return;
+    const L = limits();
+    if (t.dataset.clr) { if (t.dataset.clr === 'm') stakeSet(L.lo); else sideSet(L.slo); return; }
+    const v = Number(t.dataset.v);
+    if (t.dataset.t === 'm') stakeSet(S.bet + v); else sideSet(S.sbet + v);
+  });
+  // bet limits: in points mode the game's own minimum / maximum and the points in hand
+  function limits() {
+    if (S.mode === 'pts') { const C = S.cur, bank = bankOf(C); return { lo: C.min, hi: Math.max(C.min, Math.min(C.max, bank)), slo: C.smin, shi: Math.max(C.smin, Math.min(C.max, bank)) }; }
+    return { lo: 1, hi: 1000, slo: 1, shi: 1000 };
+  }
+  function stepSet() { return S.mode === 'pts' ? { m: [-50, -10, 10, 50], s: [-10, -5, 5, 10] } : { m: [-10, -1, 1, 10], s: [-10, -1, 1, 10] }; }
+  function stepLabels() {
+    document.body.classList.toggle('pts', S.mode === 'pts'); chipSetsRender();
+    const st = stepSet(), sg = (v) => (v < 0 ? '−' : '+') + Math.abs(v);
+    ['stM10', 'stM1', 'stP1', 'stP10'].forEach((id, i) => { $(id).textContent = sg(st.m[i]); });
+    ['sdM10', 'sdM1', 'sdP1', 'sdP10'].forEach((id, i) => { $(id).textContent = sg(st.s[i]); });
+  }
+  function clampBets() {
+    const L = limits(); S.bet = Math.max(L.lo, Math.min(L.hi, S.bet)); S.sbet = Math.max(L.slo, Math.min(L.shi, S.sbet));
+    $('stAmt').textContent = S.bet; $('sdAmt').textContent = S.sbet;
+  }
+  function showBet(on) {
+    $('betRow').hidden = !on; $('stakeRow').hidden = !on; $('sideWrap').hidden = !on; if (on) { $('sideNote').hidden = true; clampBets(); stepLabels(); }
+  }
+  function warn(t) { setMsg('<span style="color:#f2a79f;font-weight:700">' + t + '</span>'); }
+  function tryBet(me) {
+    if (S.mode === 'pts') {
+      const C = S.cur, bank = bankOf(C), sides = TD.filter((k) => S.side[k]), need = S.bet + sides.length * S.sbet;
+      if (S.bet < C.min) return warn('最低ベットは ' + nf(C.min) + ' pt です。');
+      if (S.bet > C.max) return warn('最高ベットは ' + nf(C.max) + ' pt です。');
+      if (sides.length && S.sbet < C.smin) return warn('サイドの最低額は ' + nf(C.smin) + ' pt です。');
+      if (need > bank) return warn('持ち点が足りません(持ち点 ' + nf(bank) + ' pt ／ 必要 ' + nf(need) + ' pt)。サイドを外すか、賭け金を下げてください。');
+    }
+    startRound(me);
+  }
+  function ptsRender() {
+    const el = $('ptsInfo'), C = S.cur;
+    if (S.mode !== 'pts' || !$('gsum').hidden) { el.hidden = true; return; }
+    el.hidden = false;
+    const bank = bankOf(C);
+    el.innerHTML = '<span>持ち点 <b class="bk' + bfl + '">' + nf(bank) + '</b> pt <span class="chips5">' + chipMinis(bank) + '</span></span><span style="font-size:10px">最低' + nf(C.min) + '／最高' + nf(C.max) + '／サイド' + nf(C.smin) + '〜</span>';
+  }
   const fmtPt = (x) => (x >= 0 ? '+' : '−') + (Math.round(Math.abs(x) * 100) / 100);
   const wrOf = (g) => (g.w + g.l ? g.w / (g.w + g.l) : 0);
   const fmtDt = (t) => { const d = new Date(t); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
   // rank of a game among the recorded ones (1 = best); win rate only counts games with 10+ decided hands
   function rankOf(rec, key) {
-    const pool2 = S.games.filter((g) => key !== 'wr' || g.w + g.l >= 10);
+    const pool2 = S.games.filter((g) => (g.mode || 'shoe') === (rec.mode || 'shoe') && (key !== 'wr' || g.w + g.l >= 10));
     if (!pool2.some((g) => g.id === rec.id)) return 0;
     const val = (g) => (key === 'wr' ? wrOf(g) : key === 'ms' ? g.ms : g.pts);
     return pool2.filter((g) => val(g) > val(rec)).length + 1;
   }
-  function endGame(full) {
+  const MODE_L = { pts: '持ち点', shoe: 'シュー', free: 'フリー' }, REASON_L = { bust: '持ち点なし', cut: 'カット終了', manual: '途中終了' };
+  const reasonOf = (g) => g.reason || (g.full ? 'cut' : 'manual');
+  // a finished game as a record (the log holds one line per hand)
+  function buildRec(C, reason, mode, id) {
+    return { id: id || Date.now(), hands: C.hands, w: C.w, l: C.l, ti: C.t, pts: Math.round(C.pts * 100) / 100, sp: Math.round(C.sp * 100) / 100, ms: C.ms, sb: C.sb, sh: C.sh, tg: [C.tg.ST[0], C.tg.BT[0], C.tg.SD[0], C.tg.BD[0]], full: reason === 'cut', reason, mode, start: C.start || 0, min: C.min || 0, max: C.max || 0, smin: C.smin || 0, bank: Math.round(bankOf(C) * 100) / 100, log: C.log || [], t0: C.t0 || 0, t1: id || Date.now(), shoes: C.shoes | 0 };
+  }
+  function endGame(reason) {
     const C = S.cur;
     if (!C.hands) return null;
-    const rec = { id: Date.now(), hands: C.hands, w: C.w, l: C.l, ti: C.t, pts: Math.round(C.pts * 100) / 100, sp: Math.round(C.sp * 100) / 100, ms: C.ms, sb: C.sb, sh: C.sh, tg: [C.tg.ST[0], C.tg.BT[0], C.tg.SD[0], C.tg.BD[0]], full: !!full, mode: S.mode };
+    if (reason === true) reason = 'cut'; else if (!reason) reason = 'manual';
+    const rec = buildRec(C, reason, S.mode);
     S.games.unshift(rec); S.games = S.games.slice(0, 50);
-    S.cur = freshCur(); newShoe(); S.rr = 1;
+    S.games.forEach((g, i) => { if (i >= 30 && g.log) delete g.log; }); // keep the per-hand log of the latest 30 games
+    S.cur = freshCur(S.mode); newShoe(); S.rr = 1;
     save();
     return rec;
   }
+  // figures worked out from the per-hand log
+  function calcStats(g) {
+    const L = Array.isArray(g.log) ? g.log : [], base = g.start || 0, end = g.bank === undefined ? base + (g.pts || 0) : g.bank;
+    const o = { has: L.length > 0, peak: Math.max(base, end), low: Math.min(base, end), ml: 0, w3: 0, bc: 0, pc: 0, tc: 0, nat: 0, bn: 0, bw: 0, pn: 0, pw: 0, stake: 0, big: 0, bigL: 0, td: [0, 0, 0, 0], tdb: [0, 0, 0, 0], si: null };
+    let cw = 0, cl = 0;
+    L.forEach((x) => {
+      const res = x[0], me = x[1], out = x[2], d = x[6], bank = x[7];
+      if (res === 0) o.bc++; else if (res === 1) o.pc++; else o.tc++;
+      if (out === 1) { cw++; cl = 0; if (cw === 3) o.w3++; } else if (out === 0) { cl++; cw = 0; if (cl > o.ml) o.ml = cl; } else { cw = 0; cl = 0; }
+      if (me === 0) { o.bn++; if (out === 1) o.bw++; } else { o.pn++; if (out === 1) o.pw++; }
+      o.nat += x[3]; o.stake += x[5];
+      if (x[4]) { o.td[x[4] - 1]++; if (out === 1) o.tdb[x[4] - 1]++; }
+      if (d > o.big) o.big = d; if (d < o.bigL) o.bigL = d;
+      if (bank > o.peak) o.peak = bank; if (bank < o.low) o.low = bank;
+    });
+    if (L.length) o.si = streakInfo(L.map((x) => ({ result: x[0] })));
+    return o;
+  }
   function showSummary(rec) {
     const g = $('gsum');
-    if (!rec) { g.hidden = true; return; }
-    const n = S.games.length, r1 = rankOf(rec, 'pts'), r2 = rankOf(rec, 'wr'), r3 = rankOf(rec, 'ms');
-    g.innerHTML = '<h3>' + (rec.full ? 'シュー終了(カットカード)' : 'ゲーム終了') + '</h3>' +
+    if (!rec) { g.hidden = true; ptsRender(); return; }
+    const m = rec.mode || 'shoe', n = S.games.filter((x) => (x.mode || 'shoe') === m).length, r1 = rankOf(rec, 'pts'), r2 = rankOf(rec, 'wr'), r3 = rankOf(rec, 'ms'), rs = reasonOf(rec), cs = calcStats(rec);
+    g.innerHTML = '<h3>' + (rs === 'bust' ? '持ち点がなくなりました(ゲーム終了)' : rs === 'cut' ? 'シュー終了(カットカード)' : 'ゲーム終了') + '</h3>' +
+      (m === 'pts' ? '持ち点 <b>' + nf(rec.start) + '</b> → 最終 <b>' + nf(rec.bank) + ' pt</b>(最高 ' + nf(cs.peak) + ' pt)<br>' : '') +
       '手数 <b>' + rec.hands + '</b>　勝 <b>' + rec.w + '</b> 負 <b>' + rec.l + '</b> タイ <b>' + rec.ti + '</b>　勝率 <b>' + (rec.w + rec.l ? Math.round(wrOf(rec) * 100) + '%' : '-') + '</b><br>' +
       '損益 <b>' + fmtPt(rec.pts) + ' pt</b>' + (rec.sb ? '(サイド ' + fmtPt(rec.sp) + '、的中 ' + rec.sh + '/' + rec.sb + ')' : '') + '　最長連勝 <b>' + rec.ms + '</b><br>' +
       '虎・龍が出た回数　小虎 ' + rec.tg[0] + ' / 大虎 ' + rec.tg[1] + ' / 小龍 ' + rec.tg[2] + ' / 大龍 ' + rec.tg[3] + '<br>' +
-      '順位(全' + n + 'ゲーム中)　収支 <b>' + r1 + '位</b>' + (r2 ? '　勝率 <b>' + r2 + '位</b>' : '') + '　連勝 <b>' + r3 + '位</b>';
+      '順位(' + MODE_L[m] + 'のゲーム全' + n + '件中)　収支 <b>' + r1 + '位</b>' + (r2 ? '　勝率 <b>' + r2 + '位</b>' : '') + '　連勝 <b>' + r3 + '位</b>' +
+      '<div class="row" style="margin-top:8px"><button type="button" class="ghost" id="gsDet">くわしいデータを見る</button></div>';
     g.hidden = false; $('betRow').hidden = true; $('stakeRow').hidden = true; $('sideWrap').hidden = true; $('sideNote').hidden = true;
+    $('gsDet').onclick = () => openDetail(rec.id);
     setMsg('新しいシューが用意されました。');
-    act('新しいゲームを始める', () => { g.hidden = true; if (S.rr) resetRoad(); showBet(true); act(null, null, false); setMsg('賭ける側を選んでください。'); guide(); tallyRender(); save(); }, false);
+    act('新しいゲームを始める', openNewGame, false);
     tallyRender(); guide();
   }
+  // new game: ask first, and let the player pick the kind of game
+  const NG_DESC = {
+    pts: () => '持ち点 ' + nf(S.start) + ' pt(' + won(S.start) + ')から始めます。最低ベット ' + nf(S.minBet) + ' pt、最高 ' + nf(S.maxBet) + ' pt、サイドは ' + nf(sideMin(S.minBet)) + ' pt から。持ち点が最低ベットに届かなくなると終了です。(条件は「設定」で変えられます)',
+    shoe: () => '8デッキ(416枚)で1ゲーム。カットカードが出た手で終わります。賭けは1ポイントずつから自由に。',
+    free: () => 'シューが切れても自動で切り直して、ずっと続けられます。「このゲームを終える」で区切ります。'
+  };
+  let ngSel = 'pts';
+  function ngSync() {
+    document.querySelectorAll('#ngMode button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === ngSel)));
+    $('ngDesc').textContent = NG_DESC[ngSel]();
+  }
+  function openNewGame() { ngSel = S.next; ngSync(); $('ngov').hidden = false; }
+  document.querySelectorAll('#ngMode button').forEach((b) => b.addEventListener('click', () => { ngSel = b.dataset.v; ngSync(); }));
+  $('ngNo').addEventListener('click', () => { $('ngov').hidden = true; });
+  $('ngGo').addEventListener('click', () => {
+    $('ngov').hidden = true;
+    S.next = ngSel; S.mode = ngSel; S.cur = freshCur(S.mode); prevBank = null;
+    $('gsum').hidden = true; if (S.rr) resetRoad(); S.rr = 0;
+    showBet(true); act(null, null, false); setMsg('賭ける側を選んでください。'); save(); segSync(); settingsNote(); guide(); tallyRender();
+  });
+  // ---- game detail (tap a row of the ranking) ----
+  function chartSvg(vals, base) {
+    const W = 300, H = 96, pd = 5, ser = [base].concat(vals), mn = Math.min.apply(null, ser), mx = Math.max.apply(null, ser), rg = mx - mn || 1;
+    const X = (i) => pd + (W - 2 * pd) * (i / Math.max(1, ser.length - 1)), Y = (v) => pd + (H - 2 * pd) * (1 - (v - mn) / rg);
+    const pts = ser.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' '), last = ser[ser.length - 1];
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;background:rgba(0,0,0,.22);border-radius:10px"><line x1="' + pd + '" x2="' + (W - pd) + '" y1="' + Y(base).toFixed(1) + '" y2="' + Y(base).toFixed(1) + '" stroke="#a3bdb1" stroke-width="1" stroke-dasharray="4 4"/><polyline points="' + pts + '" fill="none" stroke="#e6c56e" stroke-width="2" stroke-linejoin="round"/><circle cx="' + X(ser.length - 1).toFixed(1) + '" cy="' + Y(last).toFixed(1) + '" r="3.5" fill="#e6c56e"/></svg>' +
+      '<div class="note" style="display:flex;justify-content:space-between;margin-top:2px"><span>最高 ' + nf(mx) + '</span><span>点線=開始(' + nf(base) + ')</span><span>最低 ' + nf(mn) + '</span></div>';
+  }
+  const cellH = (label, val, cls) => '<div>' + label + '<b' + (cls ? ' class="' + cls + '"' : '') + '>' + val + '</b></div>';
+  const pc1 = (a, b) => (b ? Math.round(a / b * 100) + '%' : '-');
+  function openDetail(id) {
+    const g = S.games.find((x) => x.id === id); if (!g) return;
+    const m = g.mode || 'shoe', rs = reasonOf(g), s = calcStats(g), dec = g.w + g.l;
+    const mins = g.t0 && g.t1 && g.t1 > g.t0 ? Math.max(1, Math.round((g.t1 - g.t0) / 60000)) : 0;
+    $('gdTitle').textContent = fmtDt(g.id) + ' のゲーム';
+    let h = '<p class="note" style="margin:0 0 4px"><span class="badge">' + MODE_L[m] + '</span> <span class="badge">' + REASON_L[rs] + '</span>' + (mins ? '　所要 約' + mins + '分' : '') + (g.shoes ? '　シュー交換 ' + g.shoes + '回' : '') + '</p>';
+    if (s.has) h += '<h3>' + (m === 'pts' ? '持ち点の推移' : '損益の推移') + '</h3>' + chartSvg(g.log.map((x) => x[7]), g.start || 0);
+    h += '<h3>成績</h3><div class="dg">' + cellH('手数', g.hands) + cellH('勝', g.w) + cellH('負', g.l) + cellH('タイ', g.ti) + cellH('勝率', pc1(g.w, dec)) + cellH('損益', fmtPt(g.pts) + ' pt', g.pts >= 0 ? 'pos' : 'neg') + '</div>';
+    if (m === 'pts') h += '<div class="dg">' + cellH('開始', nf(g.start)) + cellH('最終', nf(g.bank), 'hl') + cellH('最高', nf(s.peak)) + cellH('最低', nf(s.low)) + cellH('最低ベット', nf(g.min)) + cellH('最高ベット', nf(g.max)) + '</div>';
+    if (!s.has) { h += '<p class="note">このゲームには、1手ごとの記録がありません(以前のバージョンのゲームか、古いために省かれました)。くわしい記録は、新しいゲームから残ります。</p>'; $('gdBody').innerHTML = h; $('gdet').hidden = false; $('gdet').scrollTop = 0; return; }
+    h += '<h3>連チャン(あなたの勝敗)</h3><div class="dg">' + cellH('最長連勝', g.ms, 'hl') + cellH('最長連敗', s.ml) + cellH('3連勝以上', s.w3 + '回') + cellH('最大の勝ち', '+' + nf(s.big), 'pos') + cellH('最大の負け', '−' + nf(Math.abs(s.bigL)), 'neg') + cellH('平均ベット', nf(s.stake / g.log.length)) + '</div>';
+    const si = s.si, dr = si.B.dragons + si.P.dragons;
+    h += '<h3>出目(罫線)</h3><div class="dg">' + cellH('バンカー', s.bc + '(' + pc1(s.bc, g.log.length) + ')') + cellH('プレイヤー', s.pc + '(' + pc1(s.pc, g.log.length) + ')') + cellH('タイ', s.tc + '(' + pc1(s.tc, g.log.length) + ')') +
+      cellH('最長バンカー連', si.B.max) + cellH('最長プレイヤー連', si.P.max) + cellH('ナチュラル', s.nat + '回') + '</div>' +
+      '<div class="dg">' + cellH('ドラゴン(7連以上)', dr + '回', dr ? 'hl' : '') + cellH('バンカー側', si.B.dragons + '回') + cellH('プレイヤー側', si.P.dragons + '回') + '</div>';
+    h += '<table class="rk" style="margin-top:6px"><thead><tr><th>連の長さ</th>' + [1, 2, 3, 4, 5, 6, 7].map((n) => '<th>' + (n === 7 ? '7+' : n) + '</th>').join('') + '</tr></thead><tbody>' +
+      '<tr><td>バンカー</td>' + si.B.runs.slice(1).map((c) => '<td>' + c + '</td>').join('') + '</tr><tr><td>プレイヤー</td>' + si.P.runs.slice(1).map((c) => '<td>' + c + '</td>').join('') + '</tr></tbody></table>';
+    h += '<h3>賭けの内訳</h3><table class="rk"><thead><tr><th></th><th>賭けた回数</th><th>勝ち</th><th>勝率</th></tr></thead><tbody><tr><td>バンカーに賭けた</td><td>' + s.bn + '</td><td>' + s.bw + '</td><td>' + pc1(s.bw, s.bn) + '</td></tr><tr><td>プレイヤーに賭けた</td><td>' + s.pn + '</td><td>' + s.pw + '</td><td>' + pc1(s.pw, s.pn) + '</td></tr></tbody></table>';
+    h += '<h3>虎・龍</h3><table class="rk"><thead><tr><th></th><th>小虎</th><th>大虎</th><th>小龍</th><th>大龍</th></tr></thead><tbody>' +
+      '<tr><td>出た回数</td>' + s.td.map((c) => '<td>' + c + '</td>').join('') + '</tr><tr><td>賭けて出た</td>' + s.tdb.map((c) => '<td>' + c + '</td>').join('') + '</tr></tbody></table>' +
+      '<p class="note" style="margin:6px 0 0">サイドベット: 的中 <b>' + g.sh + '</b> / ' + g.sb + '回　サイドの損益 <b>' + fmtPt(g.sp) + ' pt</b></p>';
+    const rd = roadHtml(g.log.map((x) => ({ s: x[0], n: x[8], w: x[2] === 1 })), 12);
+    h += '<h3>このゲームの罫線</h3><div class="roadbox" id="dRoadBox"><div class="road">' + rd.h + '</div></div>';
+    $('gdBody').innerHTML = h; $('gdet').hidden = false; $('gdet').scrollTop = 0;
+    const bx = $('dRoadBox'); if (bx) bx.scrollLeft = 0;
+  }
+  $('gdClose').addEventListener('click', () => { $('gdet').hidden = true; });
+  $('gdClose2').addEventListener('click', () => { $('gdet').hidden = true; });
   function rankRender() {
     document.querySelectorAll('#sRank button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S.rank)));
+    document.querySelectorAll('#sRf button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S.rf)));
     const key = S.rank, val = (g) => (key === 'wr' ? wrOf(g) : key === 'ms' ? g.ms : g.pts);
-    const list = S.games.filter((g) => key !== 'wr' || g.w + g.l >= 10).slice().sort((x, y) => val(y) - val(x) || y.hands - x.hands);
+    const list = S.games.filter((g) => (S.rf === 'all' || (g.mode || 'shoe') === S.rf) && (key !== 'wr' || g.w + g.l >= 10)).slice().sort((x, y) => val(y) - val(x) || y.hands - x.hands);
     if (!list.length) { $('rankBox').innerHTML = '<span class="note">ゲームが終わると、ここに順位つきで残ります。</span>'; }
     else {
       const last = S.games[0] && S.games[0].id;
       $('rankBox').innerHTML = '<table class="rk"><thead><tr><th>順</th><th>日時</th><th>手数</th><th>勝率</th><th>損益</th><th>連勝</th></tr></thead><tbody>' +
-        list.slice(0, 20).map((g, i) => '<tr class="' + (g.id === last ? 'me' : '') + '"><td class="no">' + (i + 1) + '</td><td>' + fmtDt(g.id) + (g.full ? '' : '<small>途中終了</small>') + '</td><td>' + g.hands + '</td><td>' + (g.w + g.l ? Math.round(wrOf(g) * 100) + '%' : '-') + '</td><td class="' + (g.pts >= 0 ? 'pos' : 'neg') + '">' + fmtPt(g.pts) + '</td><td>' + g.ms + '</td></tr>').join('') + '</tbody></table>';
+        list.slice(0, 20).map((g, i) => '<tr class="click ' + (g.id === last ? 'me' : '') + '" data-id="' + g.id + '"><td class="no">' + (i + 1) + '</td><td>' + fmtDt(g.id) + '<small>' + MODE_L[g.mode || 'shoe'] + '・' + REASON_L[reasonOf(g)] + '</small></td><td>' + g.hands + '</td><td>' + (g.w + g.l ? Math.round(wrOf(g) * 100) + '%' : '-') + '</td><td class="' + (g.pts >= 0 ? 'pos' : 'neg') + '">' + fmtPt(g.pts) + '</td><td>' + g.ms + '</td></tr>').join('') + '</tbody></table>';
+      $('rankBox').querySelectorAll('tr[data-id]').forEach((tr) => tr.addEventListener('click', () => openDetail(Number(tr.dataset.id))));
     }
-    $('rkNote').textContent = key === 'wr' ? '勝率は10手以上のゲームだけ' : (S.games.length ? '色の付いた行が直近のゲーム' : '');
+    $('rkNote').textContent = key === 'wr' ? '勝率は10手以上のゲームだけ ／ 行をタップで詳細' : (S.games.length ? '色の付いた行が直近 ／ 行をタップで詳細' : '');
     $('rkClear').disabled = !S.games.length;
   }
   function tallyRender() {
     roadRender();
     const C = S.cur, n = C.w + C.l;
+    const bnow = bankOf(C); bfl = prevBank !== null && bnow !== prevBank ? (bnow > prevBank ? ' up' : ' dn') : ''; prevBank = bnow;
+    const bankSpan = S.mode === 'pts' ? '<span>持ち点 <b class="bk' + bfl + '" style="color:var(--gold)">' + nf(bnow) + ' pt</b></span>' : '';
     const prog = S.mode === 'shoe' ? '<span>シュー <b>' + Math.min(100, Math.round(pos / (shoe.length - CUT) * 100)) + '%</b></span>' : '';
-    $('tally').innerHTML = prog + '<span>手数 <b>' + C.hands + '</b></span><span>勝 <b>' + C.w + '</b></span><span>負 <b>' + C.l + '</b></span><span>タイ <b>' + C.t + '</b></span><span>損益 <b>' + (C.pts >= 0 ? '+' : '−') + Math.abs(C.pts).toFixed(2) + ' pt</b></span>' + (C.sb ? '<span>うちサイド <b>' + fmtPt(C.sp) + '</b></span>' : '') + '<span>連勝 <b>' + C.streak + '</b></span>' + (n ? '<span>勝率 <b>' + Math.round(C.w / n * 100) + '%</b></span>' : '') +
+    $('tally').innerHTML = bankSpan + prog + '<span>手数 <b>' + C.hands + '</b></span><span>勝 <b>' + C.w + '</b></span><span>負 <b>' + C.l + '</b></span><span>タイ <b>' + C.t + '</b></span><span>損益 <b>' + (C.pts >= 0 ? '+' : '−') + (S.mode === 'pts' ? nf(Math.abs(C.pts)) : Math.abs(C.pts).toFixed(2)) + ' pt</b></span>' + (C.sb ? '<span>うちサイド <b>' + fmtPt(C.sp) + '</b></span>' : '') + '<span>連勝 <b>' + C.streak + '</b></span>' + (n ? '<span>勝率 <b>' + Math.round(C.w / n * 100) + '%</b></span>' : '') +
       '<span style="margin-left:auto;display:flex;gap:6px"><button type="button" class="ghost" id="endBtn">このゲームを終える</button><button type="button" class="ghost" id="reset">やり直し</button></span>';
     $('tgbox').innerHTML = '<span class="h">虎・龍</span><span class="h">出た回数</span><span class="h">賭けて出た</span><span class="h">サイドで的中</span>' + TD.map((k) => '<span>' + TDN[k] + '</span><span><b>' + C.tg[k][0] + '</b></span><span><b>' + C.tg[k][1] + '</b></span><span><b>' + C.tg[k][2] + '</b></span>').join('');
     const busy = !!(R && !R.over) || !$('gsum').hidden;
     $('endBtn').disabled = busy || !C.hands;
     $('reset').disabled = busy;
     $('endBtn').onclick = function () {
-      if (this.dataset.a) { this.dataset.a = ''; showSummary(endGame(false)); }
+      if (this.dataset.a) { this.dataset.a = ''; showSummary(endGame('manual')); }
       else { this.dataset.a = 1; this.textContent = 'もう一度で記録して終了'; const me = this; setTimeout(() => { me.dataset.a = ''; me.textContent = 'このゲームを終える'; }, 2500); }
     };
     $('reset').onclick = function () {
       if (this.dataset.a) { S.cur = freshCur(); resetRoad(); newShoe(); save(); tallyRender(); guide(); }
       else { this.dataset.a = 1; this.textContent = '記録せず消去?'; const me = this; setTimeout(() => { me.dataset.a = ''; me.textContent = 'やり直し'; }, 2500); }
     };
-    rankRender();
+    rankRender(); ptsRender();
   }
 
   // ---- guide: win chance estimated from what you can see ----
@@ -961,33 +1254,51 @@ function streakInfo(hands) {
 
   // ---- settings ----
   function segSync() {
-    [['sMode', S.mode], ['sRank', S.rank], ['sGuide', String(S.guide)], ['sSq', S.sq], ['sSz', S.size], ['sSn', S.snap], ['sOpen', String(S.open)], ['sOrder', S.order]].forEach(([id, v]) => {
+    [['sMode', S.next], ['sRf', S.rf], ['sRank', S.rank], ['sGuide', String(S.guide)], ['sSq', S.sq], ['sSz', S.size], ['sSn', S.snap], ['sOpen', String(S.open)], ['sOrder', S.order]].forEach(([id, v]) => {
       document.querySelectorAll('#' + id + ' button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
     });
   }
-  [['sMode', 'mode', String], ['sRank', 'rank', String], ['sGuide', 'guide', Number], ['sSq', 'sq', String], ['sSz', 'size', String], ['sSn', 'snap', String], ['sOpen', 'open', Number], ['sOrder', 'order', String]].forEach(([id, key, cast]) => {
-    document.querySelectorAll('#' + id + ' button').forEach((b) => b.addEventListener('click', () => { S[key] = cast(b.dataset.v); save(); segSync(); if (key === 'sq' && R && !R.over) draw(); guide(); if (key === 'mode' || key === 'rank') tallyRender(); }));
+  [['sMode', 'next', String], ['sRf', 'rf', String], ['sRank', 'rank', String], ['sGuide', 'guide', Number], ['sSq', 'sq', String], ['sSz', 'size', String], ['sSn', 'snap', String], ['sOpen', 'open', Number], ['sOrder', 'order', String]].forEach(([id, key, cast]) => {
+    document.querySelectorAll('#' + id + ' button').forEach((b) => b.addEventListener('click', () => { S[key] = cast(b.dataset.v); save(); segSync(); if (key === 'sq' && R && !R.over) draw(); guide(); if (key === 'next') { applyIdle(); settingsNote(); } if (key === 'next' || key === 'rank' || key === 'rf') tallyRender(); }));
   });
-  const stakeSet = (v) => { S.bet = Math.max(1, Math.min(1000, v)); $('stAmt').textContent = S.bet; save(); };
-  [['stM10', -10], ['stM1', -1], ['stP1', 1], ['stP10', 10]].forEach((x) => $(x[0]).addEventListener('click', () => stakeSet(S.bet + x[1])));
+  const stakeSet = (v) => { const L = limits(); S.bet = Math.max(L.lo, Math.min(L.hi, v)); $('stAmt').textContent = S.bet; save(); };
+  [['stM10', 0], ['stM1', 1], ['stP1', 2], ['stP10', 3]].forEach((x) => $(x[0]).addEventListener('click', () => stakeSet(S.bet + stepSet().m[x[1]])));
   $('stAmt').textContent = S.bet;
-  const sideSet = (v) => { S.sbet = Math.max(1, Math.min(1000, v)); $('sdAmt').textContent = S.sbet; save(); };
-  [['sdM10', -10], ['sdM1', -1], ['sdP1', 1], ['sdP10', 10]].forEach((x) => $(x[0]).addEventListener('click', () => sideSet(S.sbet + x[1])));
+  const sideSet = (v) => { const L = limits(); S.sbet = Math.max(L.slo, Math.min(L.shi, v)); $('sdAmt').textContent = S.sbet; save(); };
+  [['sdM10', 0], ['sdM1', 1], ['sdP1', 2], ['sdP10', 3]].forEach((x) => $(x[0]).addEventListener('click', () => sideSet(S.sbet + stepSet().s[x[1]])));
   $('sdAmt').textContent = S.sbet;
-  const sideSync = () => document.querySelectorAll('#sideBets button').forEach((b) => b.setAttribute('aria-pressed', String(!!S.side[b.dataset.k])));
+  const sideSync = () => { document.querySelectorAll('#sideBets button').forEach((b) => b.setAttribute('aria-pressed', String(!!S.side[b.dataset.k]))); $('sideStake').classList.toggle('off', !TD.some((k) => S.side[k])); };
   document.querySelectorAll('#sideBets button').forEach((b) => b.addEventListener('click', () => { S.side[b.dataset.k] = S.side[b.dataset.k] ? 0 : 1; save(); sideSync(); }));
   sideSync();
   $('rkClear').addEventListener('click', function () {
     if (this.dataset.a) { S.games = []; save(); rankRender(); this.textContent = '履歴を消す'; this.dataset.a = ''; }
     else { this.dataset.a = 1; this.textContent = 'もう一度で消去'; const me = this; setTimeout(() => { me.dataset.a = ''; me.textContent = '履歴を消す'; }, 2500); }
   });
-  $('betB').addEventListener('click', () => startRound('B'));
-  $('betP').addEventListener('click', () => startRound('P'));
-  segSync(); tallyRender(); draw(); setMsg('賭ける側を選んでください。'); guide();
+  // points-mode settings: they apply at once while no hand has been played, otherwise from the next game
+  const optHtml = (vals, f) => vals.map((v) => '<option value="' + v + '">' + f(v) + '</option>').join('');
+  const ptW = (v) => nf(v) + 'ポイント(' + won(v) + ')';
+  $('sStart').innerHTML = optHtml([500, 1000, 2000, 5000], ptW); $('sMin').innerHTML = optHtml([10, 30, 50, 100, 500], ptW); $('sMax').innerHTML = optHtml([500, 1000, 5000, 10000], ptW);
+  $('sRatio').innerHTML = '<option value="6">基本の1/6</option><option value="5">基本の1/5</option><option value="2">基本の1/2</option><option value="1">基本と同じ</option>';
+  function idleNow() { return !(R && !R.over) && $('gsum').hidden; }
+  function applyIdle() {
+    if (idleNow() && !S.cur.hands) { S.mode = S.next; S.cur = freshCur(S.mode); if (!$('betRow').hidden) showBet(true); }
+    save();
+  }
+  function settingsNote() {
+    $('sStart').value = String(S.start); $('sMin').value = String(S.minBet); $('sMax').value = String(S.maxBet); $('sRatio').value = String(S.sdiv);
+    $('ptsNote').innerHTML = '持ち点ゲームの条件: 持ち点 ' + nf(S.start) + ' pt、最低ベット ' + nf(S.minBet) + ' pt、サイドは ' + nf(sideMin(S.minBet)) + ' pt から(10ポイント=₩10,000)。実際の卓では、現地の表示が優先です。' +
+      (S.mode !== S.next ? '<br>いまのゲームは「' + MODE_L[S.mode] + '」のまま続きます。次のゲームから「' + MODE_L[S.next] + '」になります。' : '') +
+      (S.mode === 'pts' && S.cur.hands ? '<br>※条件の変更は、次のゲームから使われます。' : '');
+  }
+  [['sStart', 'start'], ['sMin', 'minBet'], ['sMax', 'maxBet'], ['sRatio', 'sdiv']].forEach((x) => $(x[0]).addEventListener('change', () => { S[x[1]] = Number($(x[0]).value); applyIdle(); if (idleNow() && !S.cur.hands) S.cur = freshCur(S.mode); if (!$('betRow').hidden) showBet(true); save(); settingsNote(); tallyRender(); }));
+  $('betB').addEventListener('click', () => tryBet('B'));
+  $('betP').addEventListener('click', () => tryBet('P'));
+  /*SEED*/
+  segSync(); settingsNote(); showBet(!$('betRow').hidden); tallyRender(); draw(); setMsg('賭ける側を選んでください。'); guide();
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => { /* offline mode unavailable */ }); }); }
   window.__practice = { get R() { return R; }, S, advance };
 })();
 </script>
-<div class="appver" style="text-align:center;font-size:11px;color:#8fb3a6;padding:2px 0 28px;opacity:.85">バカラ練習帳 バージョン 2.1.1(2026-11-27)</div>
+<div class="appver" style="text-align:center;font-size:11px;color:#8fb3a6;padding:2px 0 28px;opacity:.85">バカラ練習帳 バージョン 2.2.0(2026-11-29)</div>
 </body>
 </html>
