@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta name="app-version" content="2.2.0">
+<meta name="app-version" content="2.2.2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3a2a0e">
@@ -685,7 +685,9 @@ function streakInfo(hands) {
       return '<div class="face"><div class="fh">' + half + '</div><div class="fh dn">' + half + '</div></div>';
     }
     const n = c.label === 'A' ? 1 : Number(c.label);
-    return PIPS[n].map((q) => '<span class="pip' + (q[1] > 50 && !q[2] ? ' dn' : '') + (q[2] ? ' bigp' : '') + '" style="left:' + q[0] + '%;top:' + q[1] + '%">' + c.suit + '</span>').join('');
+    let pp = PIPS[n];
+    if (n === 7) { if (c.p7 === undefined) c.p7 = Math.random() < 0.5; if (c.p7) pp = pp.map((q) => (q[0] === 50 ? [50, 65] : q)); }
+    return pp.map((q) => '<span class="pip' + (q[1] > 50 && !q[2] ? ' dn' : '') + (q[2] ? ' bigp' : '') + '" style="left:' + q[0] + '%;top:' + q[1] + '%">' + c.suit + '</span>').join('');
   }
   function cardNode(slot, big) {
     const c = R.cards[slot];
@@ -1299,6 +1301,6 @@ function streakInfo(hands) {
   window.__practice = { get R() { return R; }, S, advance };
 })();
 </script>
-<div class="appver" style="text-align:center;font-size:11px;color:#8fb3a6;padding:2px 0 28px;opacity:.85">バカラ練習帳 バージョン 2.2.0(2026-11-29)</div>
+<div class="appver" style="text-align:center;font-size:11px;color:#8fb3a6;padding:2px 0 28px;opacity:.85">バカラ練習帳 バージョン 2.2.2(2026-12-12)</div>
 </body>
 </html>
